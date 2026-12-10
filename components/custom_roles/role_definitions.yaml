@@ -158,3 +158,22 @@
     not_actions: []
     data_actions: []
     not_data_actions: []
+- name: Azure Managed Redis Flush Operator
+  description: >
+    Grants permissions to read and flush Azure Managed Redis databases. Does not allow modifying or deleting the cache, or reading or regenerating access keys.
+  scope: "/providers/Microsoft.Management/managementGroups/HMCTS"
+  assignableScopes: [
+    "/providers/Microsoft.Management/managementGroups/HMCTS"
+  ]
+  permissions:
+    actions:
+      - "Microsoft.Resources/subscriptions/resourceGroups/read"
+      - "Microsoft.Cache/locations/operationsStatus/read"
+      - "Microsoft.Cache/redisEnterprise/read"
+      - "Microsoft.Cache/redisEnterprise/operationResults/read"
+      - "Microsoft.Cache/redisEnterprise/databases/read"
+      - "Microsoft.Cache/redisEnterprise/databases/operationResults/read"
+      - "Microsoft.Cache/redisEnterprise/databases/flush/action"
+    not_actions: []
+    data_actions: []
+    not_data_actions: []
