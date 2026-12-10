@@ -173,7 +173,15 @@
       - "Microsoft.Cache/redisEnterprise/operationResults/read"
       - "Microsoft.Cache/redisEnterprise/databases/read"
       - "Microsoft.Cache/redisEnterprise/databases/operationResults/read"
-      - "Microsoft.Cache/redisEnterprise/databases/flush/action"
-    not_actions: []
+      # Azure enforces databases/flush/action but rejects it in role definitions
+      # because it is not registered, so grant database actions by wildcard and
+      # exclude every other registered action.
+      - "Microsoft.Cache/redisEnterprise/databases/*/action"
+    not_actions:
+      - "Microsoft.Cache/redisEnterprise/databases/export/action"
+      - "Microsoft.Cache/redisEnterprise/databases/import/action"
+      - "Microsoft.Cache/redisEnterprise/databases/forceUnlink/action"
+      - "Microsoft.Cache/redisEnterprise/databases/listKeys/action"
+      - "Microsoft.Cache/redisEnterprise/databases/regenerateKey/action"
     data_actions: []
     not_data_actions: []
